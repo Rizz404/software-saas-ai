@@ -88,6 +88,18 @@ class CompanyStageTest extends TestCase
         }
     }
 
+    public function test_every_stage_image_exists_and_is_served_as_webp(): void
+    {
+        $paths = collect(config('company.scenes'))->flatMap(fn (array $scene) => [$scene['image'], $scene['character']])
+            ->push(config('company.avatar_image'))
+            ->unique();
+
+        foreach ($paths as $path) {
+            $this->assertStringEndsWith('.webp', $path);
+            $this->assertFileExists(public_path($path));
+        }
+    }
+
     public function test_unpublished_and_unknown_companies_are_not_found(): void
     {
         Company::create(['name' => 'Draft', 'slug' => 'draft']);
