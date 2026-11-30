@@ -9,7 +9,7 @@
  .stage-header { gap:7px; } .stage-header > :first-child > :last-child { max-width:43vw; }
  .stage-header .company-monogram { width:32px;height:32px;border-radius:10px;font-size:16px; }
  .stage-header .text-xs { font-size:9px; } .stage-tools { gap:4px; } .stage-lang { font-size:10px; }
- .stage-lang a { padding:8px 6px; } .sound-toggle { width:30px;height:30px; }
+ .stage-lang a { padding:8px 6px; min-width:24px; text-align:center; } .sound-toggle { width:30px;height:30px; }
  .stage-image { object-position:var(--stage-focus-mobile,center); }
  .stage-shade { background:linear-gradient(180deg,var(--shade-top),var(--shade-clear) 60%,var(--shade)); }
  .stage-tabs { top:78px;left:14px;right:14px;gap:3px;min-height:44px;border-radius:24px;padding:4px; }
