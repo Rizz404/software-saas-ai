@@ -6,6 +6,7 @@
         "consultant": "Selected consultant: {value}",
         "facility": "Selected capability: {value}",
         "consultation_draft": "Consultation draft on screen: {value}",
+        "catalog": "Products (use these names and slugs): {value}",
         "guidance": "Scene guidance: {value}",
         "none": "none"
     },
