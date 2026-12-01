@@ -7,6 +7,7 @@
  */
 import { getJson, postJson } from './shared/api.js';
 import { renderChatText } from './shared/chat-text.js';
+import { aiState } from './shared/ai-state.js';
 import { escapeHtml } from './shared/dom.js';
 import { createSpeaker } from './shared/speech.js';
 
@@ -713,6 +714,7 @@ function initSolutionConsultant() {
         window.companySound?.play('sent');
         scrollToBottom();
         setBusy(true);
+        const endThinking = aiState.track('thinking');
 
         try {
             const data = await api(config.messageUrl, { guest_token: guestToken, message: text, ...uiContext() });
@@ -727,6 +729,7 @@ function initSolutionConsultant() {
         } catch (err) {
             messagesEl.appendChild(errorCard(text, err));
         } finally {
+            endThinking();
             setBusy(false);
             scrollToBottom();
         }
