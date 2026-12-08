@@ -138,4 +138,29 @@ class SolutionConsultantSpeechTest extends TestCase
             SpeechText::from($reply),
         );
     }
+
+    public function test_new_speech_stops_at_the_daily_provider_limit(): void
+    {
+        config(['services.openrouter.tts_daily_limit' => 2]);
+        Http::fake(['openrouter.test/*' => Http::response('pcm-bytes', 200, ['Content-Type' => 'audio/pcm;rate=24000;channels=1'])]);
+
+        foreach (['First line.', 'Second line.'] as $text) {
+            $this->postJson('/demo/solution_consultant/speech', $this->payloadFor($this->say(ConversationMessage::ROLE_ASSISTANT, $text)))->assertOk();
+        }
+        $this->postJson('/demo/solution_consultant/speech', $this->payloadFor($this->say(ConversationMessage::ROLE_ASSISTANT, 'Third line.')))->assertNoContent();
+
+        Http::assertSentCount(2);
+    }
+
+    public function test_cached_speech_does_not_use_the_daily_provider_limit(): void
+    {
+        config(['services.openrouter.tts_daily_limit' => 1]);
+        Http::fake(['openrouter.test/*' => Http::response('pcm-bytes', 200, ['Content-Type' => 'audio/pcm;rate=24000;channels=1'])]);
+        $message = $this->say(ConversationMessage::ROLE_ASSISTANT, 'Same line.');
+
+        $this->postJson('/demo/solution_consultant/speech', $this->payloadFor($message))->assertOk();
+        $this->postJson('/demo/solution_consultant/speech', $this->payloadFor($message))->assertOk()->assertHeader('Content-Type', 'audio/wav');
+
+        Http::assertSentCount(1);
+    }
 }

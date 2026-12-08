@@ -46,6 +46,7 @@ return [
         'api_key' => env('OPENROUTER_API_KEY'),
         'tts_model' => env('OPENROUTER_TTS_MODEL'),
         'tts_voice' => env('OPENROUTER_TTS_VOICE'),
+        'tts_daily_limit' => (int) env('OPENROUTER_TTS_DAILY_LIMIT', 300),
     ],
 
 ];
